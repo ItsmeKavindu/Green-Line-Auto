@@ -4,7 +4,7 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [react()],
-  root: 'renderer',
+  root: 'UI',
   server: {
     port: 5173
   },
@@ -14,7 +14,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './renderer/src'),
+      '@': path.resolve(__dirname, './UI/src'),
       '@assets': path.resolve(__dirname, './'),
     }
   }

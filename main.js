@@ -46,9 +46,9 @@ function createSplashWindow() {
   })
 
   if (isDev) {
-    splashWindow.loadFile(path.join(__dirname, 'renderer', 'splash.html'))
+    splashWindow.loadFile(path.join(__dirname, 'UI', 'splash.html'))
   } else {
-    splashWindow.loadFile(path.join(__dirname, 'renderer', 'splash.html'))
+    splashWindow.loadFile(path.join(__dirname, 'UI', 'splash.html'))
   }
 
   splashWindow.once('ready-to-show', () => splashWindow.show())
@@ -75,10 +75,10 @@ async function createWindow() {
     }
     win.loadURL(DEV_SERVER_URL)
     win.webContents.on('console-message', (event, level, message, line, sourceId) => {
-      console.log(`Renderer console [${level}] ${sourceId}:${line} - ${message}`)
+      console.log(`UI console [${level}] ${sourceId}:${line} - ${message}`)
     })
     win.webContents.on('crashed', () => {
-      console.error('Renderer process crashed')
+      console.error('UI process crashed')
     })
   } else {
     win.loadFile(path.join(__dirname, 'dist', 'index.html'))
