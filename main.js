@@ -80,7 +80,6 @@ async function createWindow() {
     win.webContents.on('crashed', () => {
       console.error('Renderer process crashed')
     })
-    try { win.webContents.openDevTools({ mode: 'detach' }) } catch (e) { /* ignore */ }
   } else {
     win.loadFile(path.join(__dirname, 'dist', 'index.html'))
   }
@@ -124,7 +123,6 @@ ipcMain.handle('open-add-window', (event) => {
 
   if (isDev) {
     addWindow.loadURL(`${DEV_SERVER_URL}/#/add`)
-    try { addWindow.webContents.openDevTools({ mode: 'detach' }) } catch (e) { /* ignore */ }
   } else {
     addWindow.loadFile(path.join(__dirname, 'dist', 'index.html'))
     addWindow.webContents.once('did-finish-load', () => {

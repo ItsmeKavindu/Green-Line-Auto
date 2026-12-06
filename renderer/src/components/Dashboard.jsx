@@ -3,7 +3,7 @@ import {
   BarChart, Bar, LineChart, Line, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
 } from 'recharts'
-import BrandShowcase from './BrandShowcase'
+
 
 export default function Dashboard() {
   const [dailyStats, setDailyStats] = useState({
@@ -293,9 +293,6 @@ export default function Dashboard() {
           </LineChart>
         </ResponsiveContainer>
       </div>
-
-      {/* Brand Showcase */}
-      <BrandShowcase />
     </div>
   )
 }
